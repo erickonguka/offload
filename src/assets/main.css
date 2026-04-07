@@ -1,0 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@700&display=swap');
+
+:root {
+  --blue:       #1D4ED8;
+  --blue-dark:  #1E3A8A;
+  --blue-light: #DBEAFE;
+  --blue-mid:   #3B82F6;
+  --white:      #FFFFFF;
+  --off-white:  #F8FAFC;
+  --border:     #CBD5E1;
+  --border-dark:#94A3B8;
+  --text:       #0F172A;
+  --text-2:     #334155;
+  --text-3:     #64748B;
+  --text-4:     #94A3B8;
+  --danger:     #DC2626;
+  --success:    #16A34A;
+  --warn:       #D97706;
+  --radius:     0px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--off-white);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  padding-top: env(safe-area-inset-top);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  padding-bottom: env(safe-area-inset-bottom);
+  min-height: 100dvh;
+}
+
+button { font-family: inherit; cursor: pointer; }
+input, textarea, select { font-family: inherit; }

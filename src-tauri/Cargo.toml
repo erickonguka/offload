@@ -1,0 +1,55 @@
+[package]
+name = "offload"
+version = "0.1.0"
+description = "Offline Queue System"
+authors = ["you"]
+edition = "2021"
+default-run = "offload"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+name = "offload_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "offload"
+path = "src/main.rs"
+
+[[bin]]
+name = "offload-server"
+path = "src/bin/server.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Axum server + async runtime
+axum = { version = "0.7", features = ["ws"] }
+tokio = { version = "1", features = ["full"] }
+tower-http = { version = "0.5", features = ["cors", "fs"] }
+
+# SQLite
+rusqlite = { version = "0.31", features = ["bundled"] }
+
+# mDNS discovery
+mdns-sd = "0.11"
+
+# QR code generation
+qrcode = "0.14"
+image = { version = "0.25", default-features = false, features = ["png"] }
+base64 = "0.22"
+
+# HTTP client for cloud sync
+reqwest = { version = "0.12", features = ["json", "rustls-tls"], default-features = false }
+
+# Utilities
+uuid = { version = "1", features = ["v4"] }
+chrono = { version = "0.4", features = ["serde"] }
+local-ip-address = "0.6"
+

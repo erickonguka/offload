@@ -1,0 +1,49 @@
+{
+  "name": "offload",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "dev:server": "cd src-tauri && cargo run --bin offload-server",
+    "dev:kill": "taskkill /F /IM offload-server.exe 2>nul & taskkill /F /IM offload.exe 2>nul & exit 0",
+    "predev:full": "npm run dev:kill",
+    "dev:full": "npm-run-all --parallel dev dev:server",
+    "build": "vite build",
+    "preview": "vite preview",
+    "tauri": "npx tauri",
+    "pwa:build": "cd pwa && npm run build",
+
+    "tauri:dev": "npm run pwa:build && npx tauri dev",
+
+    "build:windows": "npm run pwa:build && npx tauri build",
+    "build:windows:signed": "npm run build:windows && powershell -NoProfile -ExecutionPolicy Bypass -File sign-apk.ps1",
+
+    "build:android": "npm run pwa:build && npx tauri android build && powershell -NoProfile -ExecutionPolicy Bypass -File sign-apk.ps1",
+    "android:build": "npm run build:android",
+
+    "build:macos": "npm run pwa:build && npx tauri build",
+    "build:linux": "npm run pwa:build && npx tauri build",
+
+    "build:ios:init": "npx tauri ios init",
+    "build:ios": "npm run pwa:build && npx tauri ios build",
+
+    "pwa:preview": "cd pwa && npm run build && npx serve dist",
+
+    "tauri:build": "npm run pwa:build && npx tauri build"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2",
+    "@tauri-apps/plugin-opener": "^2",
+    "pinia": "^2.2.0",
+    "vue": "^3.5.13",
+    "vue-router": "^4.4.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "cross-env": "^7.0.3",
+    "npm-run-all": "^4.1.5",
+    "vite": "^6.0.3"
+  }
+}
